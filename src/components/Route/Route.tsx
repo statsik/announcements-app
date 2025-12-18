@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { HomePage } from '../../pages/HomePage/HomePage.tsx';
 import { EditPage } from '../../pages/EditPage/EditPage.tsx';
-import React from 'react';
 
 export default function RouteApp() {
   return (

@@ -1,7 +1,8 @@
-import React from 'react'; 
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Pencil } from 'lucide-react';
-import type { Announcement } from '../../types'; 
+import axios from 'axios';
+import type { Announcement } from '../../types';
 
 const MOCK_DATA: Announcement[] = [
   { 
@@ -43,14 +44,20 @@ const MOCK_DATA: Announcement[] = [
 
 export const HomePage = () => {
   const navigate = useNavigate();
+  const [data, setData] = useState<Announcement[]>([]);
+
+  useEffect(() => {
+    axios.get('http://localhost:5000/announcements')
+      .then(response => setData(response.data))
+      .catch(() => setData(MOCK_DATA));
+  }, []);
 
   return (
     <div className="py-8">
-      <h1 className="text-3xl font-bold mb-10 text-gray-900">Announcements</h1>
+      <h1 className="font-sans font-bold text-[40px] leading-[100%] mb-10 text-black">Announcements</h1>
 
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
-          
           <thead>
             <tr className="border-b border-gray-200">
               <th className="py-4 pr-4 text-sm font-bold text-gray-900 w-1/4">Title</th>
@@ -61,25 +68,20 @@ export const HomePage = () => {
             </tr>
           </thead>
           <tbody>
-            {MOCK_DATA.map((item) => (
+            {data.map((item) => (
               <tr key={item._id} className="border-b border-gray-100 hover:bg-gray-50 transition-colors group">
-                
                 <td className="py-5 pr-4 text-sm text-gray-900 font-medium">
                   {item.title}
                 </td>
-
                 <td className="py-5 pr-4 text-sm text-gray-600">
                   {item.publicationDate}
                 </td>
-
                 <td className="py-5 pr-4 text-sm text-gray-600">
                   {item.lastUpdate}
                 </td>
-
                 <td className="py-5 pr-4 text-sm text-gray-900">
                   {item.category}
                 </td>
-
                 <td className="py-5 text-right">
                   <button 
                     onClick={() => navigate(`/edit/${item._id}`)}
@@ -94,7 +96,7 @@ export const HomePage = () => {
           </tbody>
         </table>
 
-        {MOCK_DATA.length === 0 && (
+        {data.length === 0 && (
           <div className="text-center text-gray-400 py-10">
             No records found
           </div>
@@ -103,4 +105,3 @@ export const HomePage = () => {
     </div>
   );
 };
-
