@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Annual City Marathon",
+    "body": "The city marathon will take place this Sunday. Roads in the center will be closed from 8 AM to 2 PM. Come cheer for the runners! We expect over 5000 participants this year.",
+    "category": "Community events",
+    "publicationDate": "19/12/2025 09:00",
+    "lastUpdate": "19/12/2025 09:00"
+  },
+  {
+    "title": "Flu Vaccination Drive",
+    "body": "Free flu shots are available at the City Health Center for seniors and children under 10. No appointment necessary, just bring your ID.",
+    "category": "Health",
+    "publicationDate": "18/12/2025 14:30",
+    "lastUpdate": "18/12/2025 14:30"
+  },
+  {
+    "title": "Library Renovation Update",
+    "body": "The main library will be closed for renovation until January 15th. We are adding a new digital archive section and a comfortable reading lounge.",
+    "category": "Culture",
+    "publicationDate": "15/12/2025 11:15",
+    "lastUpdate": "17/12/2025 10:00"
+  },
+  {
+    "title": "Winter Sale at City Mall",
+    "body": "Up to 50% off on all winter clothing. Valid until the end of the month. Don't miss out on great deals for jackets and boots.",
+    "category": "Discounts & Benefits",
+    "publicationDate": "20/12/2025 08:00",
+    "lastUpdate": "20/12/2025 08:00"
+  },
+  {
+    "title": "Emergency Water Shutoff",
+    "body": "Due to a pipe burst, water will be shut off in District 4 for approximately 3 hours. Crews are already working on the fix.",
+    "category": "Emergencies",
+    "publicationDate": "19/12/2025 18:45",
+    "lastUpdate": "19/12/2025 19:00"
+  }
+]

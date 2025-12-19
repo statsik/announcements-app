@@ -1,0 +1,151 @@
+openapi: 3.0.0
+info:
+  title: Announcement App API
+  version: 1.0.0
+  description: API documentation for the Test Assignment
+
+servers:
+  - url: http://localhost:5000
+    description: Local server
+
+tags:
+  - name: Announcements
+    description: Operations with announcements
+
+paths:
+  /announcements:
+  get:
+      summary: Get all announcements
+      tags:
+        - Announcements
+      responses:
+        '200':
+          description: List of announcements
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  message:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Announcement'
+  post:
+      summary: Create a new announcement
+      tags:
+        - Announcements
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnnouncementInput'
+      responses:
+        '201':
+          description: Created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    $ref: '#/components/schemas/Announcement'
+    /announcements/{id}:
+    get:
+      summary: Get announcement by ID
+      tags:
+        - Announcements
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+          description: MongoDB ID
+      responses:
+        '200':
+          description: Found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Announcement'
+        '404':
+          description: Not Found
+
+    put:
+      summary: Update announcement by ID
+      tags:
+        - Announcements
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+          description: MongoDB ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnnouncementInput'
+      responses:
+        '200':
+          description: Updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Announcement'
+
+components:
+  schemas:
+    AnnouncementInput:
+      type: object
+      required:
+        - title
+        - body
+        - category
+        - publicationDate
+      properties:
+        title:
+          type: string
+          example: Big Sale
+        body:
+          type: string
+          example: Huge discounts on all items...
+        category:
+          type: string
+          example: Discounts & Benefits
+        publicationDate:
+          type: string
+          example: 19/12/2025 10:00
+        lastUpdate:
+          type: string
+          example: 20/12/2025 10:00
+
+    Announcement:
+      allOf:
+        - $ref: '#/components/schemas/AnnouncementInput'
+        - type: object
+          properties:
+            _id:
+              type: string
+              example: 654321abcdef...
+            createdAt:
+              type: string
+              example: 2025-12-19T10:00:00.000Z
+            updatedAt:
+              type: string
+              example: 2025-12-20T10:00:00.000Z

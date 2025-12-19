@@ -16,20 +16,23 @@ const CATEGORIES_LIST = [
   'Kids & Family'
 ];
 
-const MOCK_DB: Record<string, any> = {
-  '1': { title: 'Title 1', body: 'aaa', category: 'City', publicationDate: 'Aug 11, 2023 04:38' },
-  '2': { title: 'Title 2', body: 'aaa', category: 'Health', publicationDate: 'Aug 11, 2023 04:36' },
-  '3': { title: 'Title 3', body: 'aaa', category: 'City', publicationDate: 'Aug 11, 2023 04:35' },
-  '4': { title: 'Title 4', body: 'aaa', category: 'City', publicationDate: 'Apr 19, 2023 05:14' },
-  '5': { title: 'Title 7', body: 'aaa', category: 'City, Health', publicationDate: 'Mar 24, 2023 07:27' }
-};
-
 interface FormValues {
   title: string;
   body: string;
   categories: string[];
   date: string;
 }
+
+const getCurrentDate = () => {
+  const now = new Date();
+  const day = String(now.getDate()).padStart(2, '0');
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const year = now.getFullYear();
+  const hours = String(now.getHours()).padStart(2, '0');
+  const minutes = String(now.getMinutes()).padStart(2, '0');
+  
+  return `${day}/${month}/${year} ${hours}:${minutes}`;
+};
 
 const validationSchema = Yup.object({
   title: Yup.string().required('Title is required').min(3).max(48),
@@ -48,52 +51,53 @@ export const EditPage = () => {
       title: '',
       body: '',
       categories: [],
-      date: '' 
+      date: getCurrentDate() 
     },
     validationSchema,
     onSubmit: async (values) => {
       try {
         const payload = {
-          ...values,
+          title: values.title,
+          body: values.body,
           category: values.categories.join(', '),
+          publicationDate: values.date,
+          lastUpdate: getCurrentDate()
         };
 
         if (id) {
-          console.log('UPDATING record:', id, payload);
-          await axios.put(`http://localhost:5000/announcements/${id}`, payload);
+          await axios.put(`http://localhost:3000/announcements/${id}`, payload);
+          navigate('/');
         }
-        
-        navigate('/');
-      } catch (error) {
+      } catch (error: any) {
         console.error('Error saving data:', error);
-        alert('Failed to save data. Check console.');
+        
+        const serverMessage = error.response?.data?.message || 'Failed to save data';
+        const validationDetails = error.response?.data?.data?.[0]?.message || '';
+        
+        alert(`${serverMessage}\n${validationDetails}`);
       }
     }
   });
 
   useEffect(() => {
     if (id) {
-      axios.get(`http://localhost:5000/announcements/${id}`)
+      axios.get(`http://localhost:3000/announcements/${id}`)
         .then(response => {
-          const data = response.data;
-          formik.setValues({
-            title: data.title,
-            body: data.body || '',
-            categories: data.category ? data.category.split(', ') : [],
-            date: data.publicationDate || ''
-          });
-        })
-        .catch(() => {
-          console.warn('Backend failed, using MOCK data');
-          const mockItem = MOCK_DB[id];
-          if (mockItem) {
+          const apiData = response.data.data;
+          
+          if (apiData) {
             formik.setValues({
-              title: mockItem.title,
-              body: mockItem.body,
-              categories: mockItem.category ? mockItem.category.split(', ') : [],
-              date: mockItem.publicationDate
+              title: apiData.title,
+              body: apiData.body,
+              categories: apiData.category ? apiData.category.split(', ') : [],
+              date: apiData.publicationDate
             });
           }
+        })
+        .catch(error => {
+          console.error('Error loading data:', error);
+          alert('Error: Could not load announcement from database.');
+          navigate('/'); 
         });
     }
   }, [id]);
@@ -104,7 +108,7 @@ export const EditPage = () => {
 
     if (Object.keys(errors).length > 0) {
       const errorMessages = Object.values(errors).join('\n');
-      alert(`Validation failed:\n${errorMessages}`);
+      alert(`Please fix errors:\n${errorMessages}`);
     } else {
       formik.handleSubmit();
     }
@@ -154,7 +158,7 @@ export const EditPage = () => {
             onBlur={formik.handleBlur}
           />
           <div className="text-right text-xs text-gray-400 mt-1">
-            {formik.values.body.length} 
+            {formik.values.body.length} / 4000
           </div>
         </div>
         <div className="relative">
