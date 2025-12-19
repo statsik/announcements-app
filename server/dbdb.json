@@ -33,5 +33,66 @@
     "category": "Emergencies",
     "publicationDate": "19/12/2025 18:45",
     "lastUpdate": "19/12/2025 19:00"
+  },
+  {
+    "title": "Storm Alert: High Winds",
+    "body": "Severe winds are expected in the downtown area. Please secure loose objects on balconies.",
+    "category": "Emergencies",
+    "publicationDate": "20/12/2025 14:00"
+  },
+  {
+    "title": "Free Blood Pressure Checks",
+    "body": "City hospital is offering free screenings this weekend. Visit booth 4 near the entrance.",
+    "category": "Health",
+    "publicationDate": "21/12/2025 09:30"
+  },
+  {
+    "title": "New Park Opening",
+    "body": "The new central park is finally open to the public. Come visit the new fountains.",
+    "category": "City",
+    "publicationDate": "22/12/2025 10:00"
+  },
+  {
+    "title": "Water Supply Interruption",
+    "body": "Emergency repairs on Main St. Water will be off for 2 hours tonight.",
+    "category": "Emergencies",
+    "publicationDate": "20/12/2025 20:00"
+  },
+  {
+    "title": "Flu Season Guidelines",
+    "body": "Please remember to wash hands frequently and wear masks in crowded places.",
+    "category": "Health",
+    "publicationDate": "19/12/2025 08:00"
+  },
+  {
+    "title": "Public Transport Update",
+    "body": "Bus route 42 will now stop at the new library station starting next week.",
+    "category": "City",
+    "publicationDate": "23/12/2025 07:00"
+  },
+  {
+    "title": "Gas Leak Reported",
+    "body": "Firefighters are responding to a leak in Sector 7. Avoid the area until further notice.",
+    "category": "Emergencies",
+    "publicationDate": "20/12/2025 16:45"
+  },
+  {
+    "title": "Mental Health Workshop",
+    "body": "Join our free online seminar about managing stress during the holidays.",
+    "category": "Health",
+    "publicationDate": "24/12/2025 18:00"
+  },
+  {
+    "title": "City Council Meeting",
+    "body": "Open discussion about the new budget plan. All residents are welcome to attend.",
+    "category": "City",
+    "publicationDate": "25/12/2025 15:00"
+  },
+  {
+    "title": "Yoga in the Park",
+    "body": "Morning yoga sessions every Saturday. Bring your own mat and water.",
+    "category": "Health",
+    "publicationDate": "26/12/2025 07:30"
   }
+
 ]

@@ -2,7 +2,12 @@ import { Request, Response } from 'express';
 import * as AnnouncementService from '../services/announcements';
 
 export const getAnnouncementsController = async (req: Request, res: Response) => {
-  const announcements = await AnnouncementService.getAllAnnouncements();
+  const { search, category } = req.query;
+  const announcements = await AnnouncementService.getAllAnnouncements(
+    search as string,
+    category as string
+  );
+
   res.json({
     status: 200,
     message: 'Successfully found announcements!',
