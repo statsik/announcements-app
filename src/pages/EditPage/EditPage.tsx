@@ -97,7 +97,7 @@ export const EditPage = () => {
         .catch(error => {
           console.error('Error loading data:', error);
           alert('Error: Could not load announcement from database.');
-          navigate('/'); 
+          navigate('/announcements'); 
         });
     }
   }, [id]);
@@ -108,7 +108,7 @@ export const EditPage = () => {
 
     if (Object.keys(errors).length > 0) {
       const errorMessages = Object.values(errors).join('\n');
-      alert(`Please fix errors:\n${errorMessages}`);
+      alert(`Fix errors:\n${errorMessages}`);
     } else {
       formik.handleSubmit();
     }
@@ -128,7 +128,7 @@ export const EditPage = () => {
 
   return (
     <div className="max-w-3xl mx-auto py-10 px-4 font-sans text-gray-900">
-      <button onClick={() => navigate('/')} className="flex items-center text-gray-500 hover:text-black mb-6 transition">
+      <button onClick={() => navigate('/announcements')} className="flex items-center text-gray-500 hover:text-black mb-6 transition">
         <ArrowLeft size={20} className="mr-2" /> 
       </button>
       <h1 className="font-sans font-bold text-[40px] leading-[100%] mb-8 text-black">

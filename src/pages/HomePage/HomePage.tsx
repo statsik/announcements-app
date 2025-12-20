@@ -94,7 +94,7 @@ export const HomePage = () => {
                 </td>
                 <td className="py-5 text-right">
                   <button 
-                    onClick={() => navigate(`/edit/${item._id}`)}
+                    onClick={() => navigate(`/announcements/${item._id}`)}
                     className="p-2 text-gray-400 hover:text-black rounded-lg transition"
                     title="Edit"
                   >

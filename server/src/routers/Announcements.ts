@@ -10,7 +10,7 @@ import {
   getAnnouncementByIdController,
   createAnnouncementController,
   updateAnnouncementController,
-} from '../controllers/announcements';
+} from '../controllers/Announcements';
 
 const announcementsRouter = Router();
 

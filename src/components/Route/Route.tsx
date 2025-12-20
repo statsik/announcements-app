@@ -8,9 +8,8 @@ export default function RouteApp() {
       <div className="min-h-screen bg-white text-slate-900 font-sans">
         <div className="max-w-4xl mx-auto p-6">
           <Routes>
-            <Route path="/" element={<HomePage />} />
-            
-            <Route path="/edit/:id" element={<EditPage />} />
+            <Route path="/announcements" element={<HomePage />} />
+            <Route path="/announcements/:id" element={<EditPage />} />
           </Routes>
         </div>
       </div>
