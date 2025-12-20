@@ -66,7 +66,7 @@ export const EditPage = () => {
 
         if (id) {
           await axios.put(`http://localhost:3000/announcements/${id}`, payload);
-          navigate('/');
+          navigate('/announcements');
         }
       } catch (error: any) {
         console.error('Error saving data:', error);
@@ -158,7 +158,7 @@ export const EditPage = () => {
             onBlur={formik.handleBlur}
           />
           <div className="text-right text-xs text-gray-400 mt-1">
-            {formik.values.body.length} / 4000
+            {formik.values.body.length} 
           </div>
         </div>
         <div className="relative">

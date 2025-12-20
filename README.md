@@ -45,7 +45,7 @@ Required JSON Body: title, body, category, publicationDate, lastUpdate
 
 
 
-Návod, ako API otestovať (Testing Guide)
+Testing Guide
 You can test the API using Postman.
 To create an announcement:
 Open Postman and create a new request.
